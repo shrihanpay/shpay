@@ -34,9 +34,9 @@ export default function Home() {
   ]
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen gradient-bg">
       {/* Header */}
-      <header className="border-b border-border bg-card sticky top-0 z-50">
+      <header className="border-b border-border bg-card/80 backdrop-blur-md sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4">
           <nav className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
@@ -200,7 +200,7 @@ export default function Home() {
       </header>
 
       {/* Hero Section */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-br from-primary/5 to-secondary/5">
+      <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-br from-primary/20 via-secondary/20 to-accent/20 backdrop-blur-sm">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 items-center">
             <div className="space-y-6 lg:space-y-8 text-center lg:text-left">
@@ -210,7 +210,7 @@ export default function Home() {
                   <br />
                   for all your
                   <br />
-                  <span className="text-primary">utility needs</span>
+                  <span className="gradient-text pulse-animation">utility needs</span>
                 </h1>
                 <p className="text-lg sm:text-xl text-muted-foreground">Recharges & Bill Payments, and a lot more</p>
               </div>
@@ -237,13 +237,13 @@ export default function Home() {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                <Button size="lg" className="bg-primary hover:bg-primary/90">
+                <Button size="lg" className="bg-primary hover:bg-primary/90 button-hover glow-animation">
                   Get Started
                 </Button>
                 <Button
                   variant="outline"
                   size="lg"
-                  className="border-primary text-primary hover:bg-primary/10 bg-transparent"
+                  className="border-primary text-primary hover:bg-primary/10 bg-transparent button-hover shake-animation"
                 >
                   Learn More
                 </Button>
@@ -251,9 +251,9 @@ export default function Home() {
             </div>
 
             <div className="flex justify-center">
-              <div className="relative">
+              <div className="relative float-animation">
                 <img
-                  src="/smartphone-utility-payments.png"
+                  src="/smartphone-utility-payments-removebg-preview.png"
                   alt="Smartphone showing utility payment services"
                   className="w-full max-w-md lg:max-w-lg h-auto bg-transparent"
                   style={{ backgroundColor: 'transparent' }}
@@ -269,12 +269,12 @@ export default function Home() {
       </section>
 
       {/* Services Section */}
-      <section id="services" className="py-12 sm:py-16 bg-background">
+      <section id="services" className="py-12 sm:py-16 bg-gradient-to-r from-purple-400/20 via-pink-400/20 to-red-400/20">
         <div className="container mx-auto px-4">
           <div className="text-center space-y-8 lg:space-y-12">
             <div>
               <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-4">
-                <span className="text-primary">Recharges</span> & <span className="text-secondary">Bill Payments</span>
+                <span className="gradient-text">Recharges</span> & <span className="gradient-text">Bill Payments</span>
               </h2>
               <p className="text-muted-foreground">Recharge and pay every bill in one place</p>
             </div>
@@ -283,7 +283,7 @@ export default function Home() {
               {services.map((service, index) => (
                 <Link key={index} href={`/services/${service.slug}`}>
                   <Card
-                    className={`p-4 sm:p-6 text-center hover:shadow-lg transition-all cursor-pointer ${service.color} border-2 hover:border-primary/30`}
+                    className={`p-4 sm:p-6 text-center card-hover cursor-pointer ${service.color} border-2 hover:border-primary/50 bg-white/90 backdrop-blur-sm`}
                   >
                     <CardContent className="space-y-2 sm:space-y-3 p-0">
                       <div className="text-2xl sm:text-4xl">{service.icon}</div>
@@ -298,13 +298,13 @@ export default function Home() {
       </section>
 
       {/* About Company */}
-      <section id="about" className="py-12 sm:py-16 bg-gradient-to-br from-green-50 to-blue-50">
+      <section id="about" className="py-12 sm:py-16 bg-gradient-to-br from-cyan-400/30 via-blue-400/30 to-purple-400/30">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="space-y-6 order-2 lg:order-1">
               <div>
                 <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-4 text-center lg:text-left">
-                  About <span className="text-primary">Our Company</span>
+                  About <span className="gradient-text">Our Company</span>
                 </h2>
                 <div className="space-y-4 text-muted-foreground leading-relaxed text-sm sm:text-base">
                   <p>
@@ -323,12 +323,12 @@ export default function Home() {
               </div>
 
               <div className="grid grid-cols-2 gap-4 sm:gap-6">
-                <div className="text-center p-4 bg-primary/10 rounded-lg">
-                  <div className="text-2xl sm:text-3xl font-bold text-primary mb-2">1.5M+</div>
+                <div className="text-center p-4 bg-primary/10 rounded-lg card-hover">
+                  <div className="text-2xl sm:text-3xl font-bold text-primary mb-2 pulse-animation">1.5M+</div>
                   <p className="text-xs sm:text-sm text-muted-foreground">Happy Customers</p>
                 </div>
-                <div className="text-center p-4 bg-secondary/10 rounded-lg">
-                  <div className="text-2xl sm:text-3xl font-bold text-secondary mb-2">28+</div>
+                <div className="text-center p-4 bg-secondary/10 rounded-lg card-hover">
+                  <div className="text-2xl sm:text-3xl font-bold text-secondary mb-2 pulse-animation" style={{ animationDelay: '0.5s' }}>28+</div>
                   <p className="text-xs sm:text-sm text-muted-foreground">Total Services</p>
                 </div>
               </div>
@@ -346,19 +346,19 @@ export default function Home() {
       </section>
 
       {/* Customer Feedback */}
-      <section className="py-12 sm:py-16 bg-background">
+      <section className="py-12 sm:py-16 bg-gradient-to-r from-pink-400/20 via-purple-400/20 to-indigo-400/20">
         <div className="container mx-auto px-4">
           <div className="text-center">
             <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-8 lg:mb-12">
-              Customer <span className="text-primary">Feedback</span>
+              Customer <span className="gradient-text">Feedback</span>
             </h2>
 
             <div className="max-w-4xl mx-auto">
-              <Card className="p-6 sm:p-8 bg-gradient-to-br from-primary/5 to-secondary/5 border-primary/20">
+              <Card className="p-6 sm:p-8 bg-gradient-to-br from-primary/20 to-secondary/20 border-primary/30 card-hover bg-white/90 backdrop-blur-sm">
                 <CardContent className="text-center space-y-4 sm:space-y-6 p-0">
                   <div className="flex justify-center space-x-1 mb-4">
                     {[...Array(5)].map((_, i) => (
-                      <span key={i} className="text-yellow-400 text-lg sm:text-xl">
+                      <span key={i} className="text-yellow-400 text-lg sm:text-xl bounce-animation" style={{ animationDelay: `${i * 0.1}s` }}>
                         ★
                       </span>
                     ))}
@@ -380,11 +380,11 @@ export default function Home() {
       </section>
 
       {/* FAQs Section */}
-      <section id="faqs" className="py-12 sm:py-16 bg-gradient-to-br from-blue-50 to-purple-50">
+      <section id="faqs" className="py-12 sm:py-16 bg-gradient-to-br from-emerald-400/30 via-teal-400/30 to-cyan-400/30">
         <div className="container mx-auto px-4">
           <div className="text-center mb-8 lg:mb-12">
             <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-4">
-              Frequently Asked <span className="text-primary">Questions</span>
+              Frequently Asked <span className="gradient-text">Questions</span>
             </h2>
             <p className="text-muted-foreground">Find answers to common questions about our services</p>
           </div>
@@ -444,17 +444,17 @@ export default function Home() {
       </section>
 
       {/* Privacy Policy Section */}
-      <section id="privacy" className="py-12 sm:py-16 bg-gradient-to-br from-gray-50 to-blue-50">
+      <section id="privacy" className="py-12 sm:py-16 bg-gradient-to-br from-orange-400/30 via-red-400/30 to-pink-400/30">
         <div className="container mx-auto px-4">
           <div className="text-center mb-8 lg:mb-12">
             <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-4">
-              Privacy <span className="text-primary">Policy</span>
+              Privacy <span className="gradient-text">Policy</span>
             </h2>
             <p className="text-muted-foreground">Your privacy is important to us. Learn how we protect your data.</p>
           </div>
 
           <div className="max-w-4xl mx-auto space-y-6">
-            <Card className="p-6 sm:p-8 bg-white/80 backdrop-blur-sm border-primary/20">
+            <Card className="p-6 sm:p-8 bg-white/90 backdrop-blur-md border-primary/30 card-hover">
               <CardContent className="space-y-6 p-0">
                 <div>
                   <h3 className="font-semibold text-lg text-foreground mb-3">Information We Collect</h3>
@@ -503,11 +503,11 @@ export default function Home() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-12 sm:py-16 bg-gradient-to-br from-purple-50 to-pink-50">
+      <section id="contact" className="py-12 sm:py-16 bg-gradient-to-br from-violet-400/30 via-purple-400/30 to-fuchsia-400/30">
         <div className="container mx-auto px-4">
           <div className="text-center mb-8 lg:mb-12">
             <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-4">
-              Contact <span className="text-primary">Us</span>
+              Contact <span className="gradient-text">Us</span>
             </h2>
             <p className="text-muted-foreground text-sm sm:text-base">
               Got a Question? We'd love to hear from you. Send us a message and we will respond as soon as possible
@@ -515,7 +515,7 @@ export default function Home() {
           </div>
 
           <div className="max-w-4xl mx-auto">
-            <Card className="p-6 sm:p-8 bg-white/80 backdrop-blur-sm border-primary/20">
+            <Card className="p-6 sm:p-8 bg-white/90 backdrop-blur-md border-primary/30 card-hover">
               <CardContent className="p-0">
                 <form className="space-y-4 sm:space-y-6">
                   <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
@@ -559,7 +559,7 @@ export default function Home() {
                   </div>
 
                   <div className="text-center">
-                    <Button size="lg" className="bg-primary hover:bg-primary/90 px-8 w-full sm:w-auto">
+                    <Button size="lg" className="bg-primary hover:bg-primary/90 px-8 w-full sm:w-auto button-hover glow-animation">
                       Send Your Message
                     </Button>
                   </div>
@@ -571,7 +571,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-primary text-primary-foreground py-8 sm:py-12">
+      <footer className="bg-gradient-to-r from-primary via-secondary to-accent text-primary-foreground py-8 sm:py-12">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
             <div className="space-y-4 sm:col-span-2 lg:col-span-1">
